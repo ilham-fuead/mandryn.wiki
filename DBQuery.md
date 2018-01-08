@@ -1,5 +1,3 @@
-## DBQuery (mysqli)
-
 ### Opening connection
 
 ```php
