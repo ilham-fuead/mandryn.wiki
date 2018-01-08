@@ -35,7 +35,7 @@ Parameter **field_type** can have any following value:
 * IFieldType::_DATETIME_TYPE_
 * IFieldType::_UNKNOWN_
 
-Example 1 : Composing fields to insert
+Example 1 : Composing fields to insert line by line
 
 ```php
 const FIELD1_NAME='first_name';
@@ -55,7 +55,7 @@ $DBCmd->addINSERTcolumn(FIELD2_NAME, FIELD2_VALUE, FIELD2_TYPE);
 $DBCmd->addINSERTcolumn(FIELD3_NAME, FIELD3_VALUE, FIELD3_TYPE);
 ```
 
-Example 2 : Composing fields to insert
+Example 2 : Composing fields to insert  programmaticly (array iteration) 
 
 ```php
 $fields = [
@@ -82,30 +82,14 @@ foreach($fields as $field){
 }
 ```
 
-Example 3 : Composing fields to insert
+Example 3 : Composing fields to insert via MagicInput integration
 
 ```php
-$fields = [
-    [
-        'name' => 'first_name',
-        'value' => 'Ilham',
-        'type' =>IFieldType::STRING_TYPE
-    ],
-    [
-        'name' => 'last_name',
-        'value' => 'Fuead',
-        'type' =>IFieldType::STRING_TYPE
-    ],
-    [
-        'name' => 'date_of_birth',
-        'value' => '1989-10-4',
-        'type' =>IFieldType::DATETIME_TYPE
-    ]
-];
+/* Check if inputs supplied by MagicInput complied with definition */
+if ($inputObj->isInputsComplied()) {
 
-/* Populating addINSERTcolumn method */
-foreach($fields as $field){
-    $DBCmd->addINSERTcolumn($field['name'], $field['value'], $field['type']);
+    /* Populating addINSERTcolumn method seamlessly via MagicInput object injection */
+    $DBCmd->integrateInputColumns($inputObj);    
 }
 ```
 
