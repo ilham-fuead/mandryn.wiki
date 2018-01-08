@@ -1,5 +1,3 @@
-## DBCommand
-
 ### i. Initializing DBCommand object. 
 
 >"Need DBQuery object as parameter"
