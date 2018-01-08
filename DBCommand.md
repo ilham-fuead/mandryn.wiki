@@ -82,6 +82,33 @@ foreach($fields as $field){
 }
 ```
 
+Example 3 : Composing fields to insert
+
+```php
+$fields = [
+    [
+        'name' => 'first_name',
+        'value' => 'Ilham',
+        'type' =>IFieldType::STRING_TYPE
+    ],
+    [
+        'name' => 'last_name',
+        'value' => 'Fuead',
+        'type' =>IFieldType::STRING_TYPE
+    ],
+    [
+        'name' => 'date_of_birth',
+        'value' => '1989-10-4',
+        'type' =>IFieldType::DATETIME_TYPE
+    ]
+];
+
+/* Populating addINSERTcolumn method */
+foreach($fields as $field){
+    $DBCmd->addINSERTcolumn($field['name'], $field['value'], $field['type']);
+}
+```
+
 ```php
 /* Execute command */
 $DBCmd->executeQueryCommand(); 
