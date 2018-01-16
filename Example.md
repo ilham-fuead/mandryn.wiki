@@ -1,6 +1,6 @@
-1. Using DBCommand transaction feature
+##1. Using DBCommand transaction feature
 
-``php
+```php
 $DBQueryObj = new DBQuery($host, $username, $password, $database_name);
 
 $inputObj1 = new MagicInput();
@@ -77,4 +77,4 @@ if ($inputObj1->isInputsComplied()) {
     echo json_encode($inputObj->getNonCompliedInputList());
 }
 
-``
+```
