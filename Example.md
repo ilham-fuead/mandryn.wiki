@@ -43,14 +43,14 @@ if ($inputObj1->isInputsComplied()) {
 
         /* Set and execute 1st query */
         $DBCmd->setUPDATEtoTable('friend');
-        $DBCmd->integrateInputColumns($inputObj1, ['id']);
+        $DBCmd->importInputColumns($inputObj1, ['id']);
         $DBCmd->addConditionStatement('id', $inputObj1->id, IFieldType::INTEGER_TYPE);
 
         $DBCmd->executeQueryCommand();
 
         /* Set and execute 2nd query */
         $DBCmd->setUPDATEtoTable('friend');
-        $DBCmd->integrateInputColumns($inputObj2, ['id']);
+        $DBCmd->importInputColumns($inputObj2, ['id']);
         $DBCmd->addConditionStatement('id', $inputObj2->id, IFieldType::INTEGER_TYPE);
 
         $DBCmd->executeQueryCommand();
