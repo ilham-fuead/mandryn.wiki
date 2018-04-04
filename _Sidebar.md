@@ -1,2 +1,6 @@
-1. MagicInput
- 1. Type
+1. Constant
+   * IFieldType
+   * IComparisonType
+   * IConditionOperator
+   * IColumnSortOrder
+   * IWildcardPosition
