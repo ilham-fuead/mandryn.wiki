@@ -1,5 +1,5 @@
 1. Constant
-   * [IFieldType](/wiki/IFieldType)
+   * [IFieldType](./wiki/IFieldType)
    * IComparisonType
    * IConditionOperator
    * IColumnSortOrder
