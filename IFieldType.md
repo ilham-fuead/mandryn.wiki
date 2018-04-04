@@ -1,0 +1,6 @@
+Datatype for field/column 
+- STRING_TYPE
+- INTEGER_TYPE
+- FLOAT_TYPE
+- DATETIME_TYPE
+- UNKNOWN
