@@ -1,4 +1,6 @@
-1. MagicInput
+1. [DBQuery](./IFieldType)
+2. [DBCommand](./IFieldType)
+3. [MagicInput](./IFieldType)
 2. Constant
    * [IFieldType](./IFieldType)
    * [IComparisonType](./IComparisonType)
