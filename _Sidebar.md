@@ -1,4 +1,5 @@
-1. Constant
+1. MagicInput
+2. Constant
    * [IFieldType](./IFieldType)
    * [IComparisonType](./IComparisonType)
    * [IConditionOperator](./IConditionOperator)
