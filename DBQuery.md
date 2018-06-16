@@ -61,7 +61,16 @@ foreach ($DBQueryObj->yieldRow() as $row){
 /* Manipulating array $rows here */  
 ```
 
-#### iii. Using **getRowsInJSON** method
+#### iii. Using **getRowsInArray** method
+
+>"Returning full result recordset in an array format. Suitable for inter-component usage."
+
+```php
+/* as input to other method or component */
+printAsCSV($DBQueryObj->getRowsInArray());
+```
+
+#### iv. Using **getRowsInJSON** method
 
 >"Returning result recordset in JSON string format. Suitable for AJAX, xmlHttpRequest & Promise type application."
 
