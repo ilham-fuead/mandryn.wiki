@@ -30,11 +30,12 @@ $inputObj = new MagicInput();
  *    i. inputType(string) to denote input datatype/format as:
  *       [i] Integer
  *       [f] Float
- *       [n] Numeric(integer/float) 
- *       [d] Date(yyyy-mm-dd)
- *       [dt] Datetime(yyyy-mm-dd HH:mm:ss)
+ *       [n] Numeric (integer/float) 
+ *       [d] Date (yyyy-mm-dd)
+ *       [dt] Datetime (yyyy-mm-dd HH:mm:ss)
  *       [s] String
  *       [e] E-mail
+ *       [h] Request Headers (alpha-numeric)
  *       [u] Unknown
  *      
  *   ii. requiredStatus is use to denote input is mandatory
@@ -51,7 +52,8 @@ $inputObj->setInputsDefinition([
     ['jantina', 's', true, 'gender'],
     ['tkhlahir', 'dt', true, 'dob'],
     ['nick', 's', true, ''],
-    ['gred', 'i', true, '']
+    ['gred', 'i', true, ''],
+    ['x-mytoken', 'h', true, '']
 ]);
 
 /* Set input inline/hardcode/default value */
@@ -61,19 +63,27 @@ $inputObj->gred = 56;
 /* Retrieved inputs from front-end JSON request */
 $inputObj->copy_RAW_JSON_properties();
 
+/* Retrieved inputs from request headers */
+$inputObj->copy_request_header_properties()
+
 /** TODO: Check if inputs supplied complied with definition(satisfy specified each input conditions to be valid) */
 if ($inputObj->isInputsComplied()) {
 
-    /** TODO: Display valid inputs in JSON */
-    //echo $inputObj->getJsonString();
+    /** TODO: Checked request header is correct */
+    /** TODO: Honoured request header tranformation on server side by PHP (Uppercase, changed '-' to '_' */
+    if($inputObj->X_MYTOKEN=='expectedToken'}{
 
-    /** TODO: Use valid inputs in DB operation */
-    $DBCmd = new DBCommand($DBQueryObj);
-    $DBCmd->setUPDATEtoTable('tblUser');
-    $DBCmd->importInputColumns($inputObj);
-    $DBCmd->addConditionStatement('icno', $inputObj->icno, IFieldType::STRING_TYPE);
+       /** TODO: Display valid inputs in JSON */
+       //echo $inputObj->getJsonString();
 
-    echo $DBCmd->getSQLstring();
+       /** TODO: Use valid inputs in DB operation */
+       $DBCmd = new DBCommand($DBQueryObj);
+       $DBCmd->setUPDATEtoTable('tblUser');
+       $DBCmd->importInputColumns($inputObj);
+       $DBCmd->addConditionStatement('icno', $inputObj->icno, IFieldType::STRING_TYPE);
+
+       echo $DBCmd->getSQLstring();
+    }
 } else {
     /** TODO: Display Non complied inputs with error message  */
     echo json_encode($inputObj->getNonCompliedInputList());
