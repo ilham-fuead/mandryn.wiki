@@ -35,7 +35,6 @@ $inputObj = new MagicInput();
  *       [dt] Datetime (yyyy-mm-dd HH:mm:ss)
  *       [s] String
  *       [e] E-mail
- *       [h] Request Headers (alpha-numeric)
  *       [u] Unknown
  *      
  *   ii. requiredStatus is use to denote input is mandatory
@@ -53,7 +52,7 @@ $inputObj->setInputsDefinition([
     ['tkhlahir', 'dt', true, 'dob'],
     ['nick', 's', true, ''],
     ['gred', 'i', true, ''],
-    ['x-mytoken', 'h', true, '']
+    ['x-mytoken', 's', true, '']
 ]);
 
 /* Set input inline/hardcode/default value */
