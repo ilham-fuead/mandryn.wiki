@@ -18,9 +18,9 @@ Defines the expected input structure, types, and optional aliases.
 
 ```php
 $magicInput->setInputsDefinition([
-    ['username', 's', true, '', 'user_name'],  // String, required, with alias
-    ['age', 'i', false, '', 'user_age'],       // Integer, optional, with alias
-    ['email', 'e', true, '', 'user_email'],    // Email, required, with alias
+    ['username', 's', true, 'user_name'],  // String, required, with alias
+    ['age', 'i', false, 'user_age'],       // Integer, optional, with alias
+    ['email', 'e', true, 'user_email'],    // Email, required, with alias
     ['Content-Type', 'h', true, '']            // Header, required
 ]);
 ```
@@ -102,9 +102,9 @@ When defining inputs, you can specify an alias for each input. This is particula
 
 ```php
 $magicInput->setInputsDefinition([
-    ['username', 's', true, '', 'user_name'],  // 'user_name' is the alias
-    ['email', 'e', true, '', 'user_email'],
-    ['age', 'i', false, '', 'user_age']
+    ['username', 's', true, 'user_name'],  // 'user_name' is the alias
+    ['email', 'e', true, 'user_email'],
+    ['age', 'i', false, 'user_age']
 ]);
 ```
 
@@ -114,9 +114,10 @@ Example of integration with DBCommand:
 
 ```php
 $magicInput->setInputsDefinition([
-    ['username', 's', true, '', 'user_name'],
-    ['email', 'e', true, '', 'user_email'],
-    ['age', 'i', false, '', 'user_age']
+    ['username', 's', true, 'user_name'],
+    ['email', 'e', true, 'user_email'],
+    ['age', 'i', false, 'user_age'],
+    ['Ilham-Token', 'h', false, 'user_age']
 ]);
 
 $magicInput->copy_POST_properties();
@@ -129,7 +130,8 @@ if ($magicInput->isInputsComplied()) {
     $DBCmd->setUPDATEtoTable('tblUser');
 
     /** TODO: Use MagicInput inputs as inputs for DBCommand operation */
-    /** TODO: To exclude any request headers as input integration, header name must be in UPPERCASE. For other input type retain as in input definition */
+    /** TODO: To exclude any request headers as input integration, header name must be in UPPERCASE. 
+              For other input type retain as in input definition */
     $DBCmd->importInputColumns($inputObj,['ILHAM_TOKEN']);
     $DBCmd->addConditionStatement('icno', $inputObj->icno, IFieldType::STRING_TYPE);
 
