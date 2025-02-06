@@ -125,7 +125,6 @@ $magicInput->copy_POST_properties();
 if ($magicInput->isInputsComplied()) {
     $magicInput->sanitizeInputsForDBoperations($dbQueryObject);
 
-    $DBCmd = new DBCommand($dbQueryObject);
     $DBCmd = new DBCommand($DBQueryObj);
     $DBCmd->setUPDATEtoTable('tblUser');
 
