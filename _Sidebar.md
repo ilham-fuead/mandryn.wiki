@@ -1,6 +1,6 @@
 1. [DBQuery](./DBQuery)
 2. [DBCommand](./DBCommand)
-3. [MagicInput](./MagicInput-v1.4..2)
+3. [MagicInput](./MagicInput-v1.4.2)
 4. [MagicInput Example](./MagicInput)
 5. Constant
    * [IFieldType](./IFieldType)
