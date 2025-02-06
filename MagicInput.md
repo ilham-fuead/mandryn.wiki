@@ -52,7 +52,7 @@ $inputObj->setInputsDefinition([
     ['tkhlahir', 'dt', true, 'dob'],
     ['nick', 's', true, ''],
     ['gred', 'i', true, ''],
-    ['x-mytoken', 's', true, '']
+    ['x-mytoken', 'h', true, '']
 ]);
 
 /* Set input inline/hardcode/default value */
