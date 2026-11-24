@@ -14,3 +14,7 @@
   - [IConditionOperator](./IConditionOperator)
   - [IColumnSortOrder](./IColumnSortOrder)
   - [IWildcardPosition](./IWildcardPosition)
+- Examples
+  - [inventory_db examples](https://github.com/ilham-fuead/mandryn/tree/master/examples/inventory)
+  - [DB generation script](https://github.com/ilham-fuead/mandryn/blob/master/sql/inventory_db_generate.sql)
+  - [DB seeding script](https://github.com/ilham-fuead/mandryn/blob/master/sql/inventory_db_seed.sql)

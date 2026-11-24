@@ -132,6 +132,7 @@ $pager->startPaging($page);
 
 - Runnable JSON endpoint: [`examples/paging-manual.php`](https://github.com/ilham-fuead/mandryn/blob/master/examples/paging-manual.php)
 - Vue 3 pager component: [`examples/UserPager.vue`](https://github.com/ilham-fuead/mandryn/blob/master/examples/UserPager.vue)
+- `inventory_db` paging demo (AUTO_VIRTUAL + MANUAL): [`examples/inventory/02_paging.php`](https://github.com/ilham-fuead/mandryn/blob/master/examples/inventory/02_paging.php)
 - Full manual: [`docs/UniversalPaging.md`](https://github.com/ilham-fuead/mandryn/blob/master/docs/UniversalPaging.md)
 
 ## Version

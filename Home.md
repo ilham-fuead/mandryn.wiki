@@ -50,6 +50,7 @@ convention this library ships with); everything under `src/db/` and `src/http/` 
 - **[MagicInput](./MagicInput-v1.4.2)** — input definition, validation, and sanitization
 - **[MagicInput example](./MagicInput)** — JSON request → SQL update walkthrough
 - **Constants** — [IFieldType](./IFieldType) · [IComparisonType](./IComparisonType) · [IConditionOperator](./IConditionOperator) · [IColumnSortOrder](./IColumnSortOrder) · [IWildcardPosition](./IWildcardPosition)
+- **Examples** — runnable `inventory_db` demos in [`examples/inventory`](https://github.com/ilham-fuead/mandryn/tree/master/examples/inventory), with the [DB generation](https://github.com/ilham-fuead/mandryn/blob/master/sql/inventory_db_generate.sql) and [seeding](https://github.com/ilham-fuead/mandryn/blob/master/sql/inventory_db_seed.sql) scripts
 
 ## Repository
 
