@@ -53,6 +53,7 @@ statements require `--allow-writes`. Full guide: **[MCP Server](./MCP-Server)**.
 ## Wiki pages
 
 - **[MCP Server](./MCP-Server)** — running and connecting the `mandryn-mcp` server
+- **Modern database** — [Query](./Query) · [DBQueryi](./DBQueryi)
 - **[UniversalPaging](./UniversalPaging)** — `AUTO_VIRTUAL`, `MANUAL`, blind mode, memory tables
 - **Legacy database** — [DBQuery](./DBQuery) · [DBCommand](./DBCommand) · [Transaction example](./Example)
 - **Legacy input** — [MagicInput](./MagicInput-v1.4.2) · [MagicInput example](./MagicInput)

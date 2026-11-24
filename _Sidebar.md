@@ -1,6 +1,9 @@
 - [Home](./Home)
 - MCP Server
   - [MCP Server](./MCP-Server)
+- Modern DB
+  - [Query](./Query)
+  - [DBQueryi](./DBQueryi)
 - Paging
   - [UniversalPaging](./UniversalPaging)
 - Database (legacy)
