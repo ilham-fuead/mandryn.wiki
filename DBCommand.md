@@ -1,3 +1,8 @@
+> **Legacy layer.** This page documents the global-namespace code in
+> `src/mandryn_v1/` — still shipped in 6.x with its historical API. The modern
+> namespaced core (`Mandryn\db`, `Mandryn\http`, `Mandryn\Mcp`) is covered on
+> [Home](./Home).
+
 ### i. Initializing DBCommand object. 
 
 >"Need DBQuery object as parameter"
@@ -27,11 +32,11 @@ This method expect *3 parameters* which are:
 
 Parameter **field_type** can have any following value:
 
-* IFieldType::_STRING_TYPE_
-* IFieldType::_INTEGER_TYPE_
-* IFieldType::_FLOAT_TYPE_ :clown:
-* IFieldType::_DATETIME_TYPE_
-* IFieldType::_UNKNOWN_
+* `IFieldType::STRING_TYPE`
+* `IFieldType::INTEGER_TYPE`
+* `IFieldType::FLOAT_TYPE`
+* `IFieldType::DATETIME_TYPE`
+* `IFieldType::UNKNOWN`
 
 Example 1 : Composing fields to insert line by line
 
@@ -87,7 +92,7 @@ Example 3 : Composing fields to insert via MagicInput integration
 if ($inputObj->isInputsComplied()) {
 
     /* Populating addINSERTcolumn method seamlessly via MagicInput object injection */
-    $DBCmd->integrateInputColumns($inputObj);    
+    $DBCmd->importInputColumns($inputObj);    
 }
 ```
 
@@ -126,11 +131,11 @@ This method expect *3 parameters* which are:
 
 Parameter field_type can have any following value:
 
-* IFieldType::_STRING_TYPE_
-* IFieldType::_INTEGER_TYPE_
-* IFieldType::_FLOAT_TYPE_ :clown:
-* IFieldType::_DATETIME_TYPE_
-* IFieldType::_UNKNOWN_
+* `IFieldType::STRING_TYPE`
+* `IFieldType::INTEGER_TYPE`
+* `IFieldType::FLOAT_TYPE`
+* `IFieldType::DATETIME_TYPE`
+* `IFieldType::UNKNOWN`
 
 Example 1 : Composing fields to update
 
@@ -160,33 +165,34 @@ This method expect **4** mandatory & **2** optional parameters which are:
 
 Parameter field_type can have any following value:
 
-* IFieldType::_STRING_TYPE_ 
-* IFieldType::_INTEGER_TYPE_
-* IFieldType::_FLOAT_TYPE_ :clown:
-* IFieldType::_DATETIME_TYPE_
-* IFieldType::_UNKNOWN_
+* `IFieldType::STRING_TYPE`
+* `IFieldType::INTEGER_TYPE`
+* `IFieldType::FLOAT_TYPE`
+* `IFieldType::DATETIME_TYPE`
+* `IFieldType::UNKNOWN`
 
 Parameter field_condition_operator can have any following value:
 
-* IConditionOperator::_NONE_ (default)
-* IConditionOperator::_AND_OPERATOR_
-* IConditionOperator::_OR_OPERATOR_ 
+* `IConditionOperator::NONE` (default)
+* `IConditionOperator::AND_OPERATOR`
+* `IConditionOperator::OR_OPERATOR`
 
 Parameter field_comparison_type can have any following value:
 
-* IComparisonType::_EQUAL_TO_ (default)
-* IComparisonType::_NOT_EQUAL_TO_
-* IComparisonType::_GREATER_THAN_
-* IComparisonType::_LESS_THAN_
-* IComparisonType::_LESS_THAN_OR_EQUAL_TO_
-* IComparisonType::_STRING_LIKE_
+* `IComparisonType::EQUAL_TO` (default)
+* `IComparisonType::NOT_EQUAL_TO`
+* `IComparisonType::GREATER_THAN`
+* `IComparisonType::GREATER_THAN_OR_EQUAL_TO`
+* `IComparisonType::LESS_THAN`
+* `IComparisonType::LESS_THAN_OR_EQUAL_TO`
+* `IComparisonType::STRING_LIKE`
 
 Parameter field_wildcard_position can have any following value:
 
-* IWildcardPosition::_NONE_ (default)
-* IWildcardPosition::_PREPEND_
-* IWildcardPosition::_APPEND_
-* IWildcardPosition::_ENCLOSE_
+* `IWildcardPosition::NONE` (default)
+* `IWildcardPosition::PREPEND`
+* `IWildcardPosition::APPEND`
+* `IWildcardPosition::ENCLOSE`
 
 Example 1 : Composing condition fields to update
 

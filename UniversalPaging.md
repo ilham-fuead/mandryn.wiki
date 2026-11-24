@@ -1,5 +1,9 @@
 # UniversalPaging — Usage Manual
 
+> **Legacy layer.** `UniversalPaging` lives in the global namespace
+> (`src/mandryn_v1/`) — extend it without any `use` import. It is also exposed to
+> AI agents via the `mandryn_page` MCP tool (see [MCP Server](./MCP-Server)).
+
 Abstract paginator for MySQL recordsets. Part of `mandryn/mandryn` (PHP >= 8.3.6).
 
 ## Overview
@@ -137,4 +141,4 @@ $pager->startPaging($page);
 
 ## Version
 
-1.0 (released 2011-08-17), maintained in `mandryn/mandryn`.
+1.0 (released 2011-08-17), maintained in `mandryn/mandryn` (current library release 6.0.1).

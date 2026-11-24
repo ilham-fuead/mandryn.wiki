@@ -1,14 +1,16 @@
 - [Home](./Home)
+- MCP Server
+  - [MCP Server](./MCP-Server)
 - Paging
   - [UniversalPaging](./UniversalPaging)
-- Database
+- Database (legacy)
   - [DBQuery](./DBQuery)
   - [DBCommand](./DBCommand)
   - [Transaction Example](./Example)
-- Input
+- Input (legacy)
   - [MagicInput](./MagicInput-v1.4.2)
   - [MagicInput Example](./MagicInput)
-- Constants
+- Constants (legacy)
   - [IFieldType](./IFieldType)
   - [IComparisonType](./IComparisonType)
   - [IConditionOperator](./IConditionOperator)

@@ -1,3 +1,8 @@
+> **Legacy layer.** This page documents the global-namespace code in
+> `src/mandryn_v1/` — still shipped in 6.x with its historical API. The modern
+> namespaced core (`Mandryn\db`, `Mandryn\http`, `Mandryn\Mcp`) is covered on
+> [Home](./Home).
+
 ### Opening connection
 
 ```php

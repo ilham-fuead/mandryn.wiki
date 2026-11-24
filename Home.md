@@ -1,7 +1,8 @@
 # Mandryn Component Library
 
-**Matured & Agile Norms and DRY Approach Indefinitely (n<sup>th</sup>)** — a PHP component
-library for database access, recordset paging, request input handling, and form controls.
+**Matured & Agile Norms and DRY Approach Indefinitely (n<sup>th</sup>)** — a PHP
+component library for database access, recordset paging, request input handling,
+form controls, and an MCP stdio server for AI agents. Current release: **6.0.1**.
 
 [![tests](https://github.com/ilham-fuead/mandryn/actions/workflows/tests.yml/badge.svg)](https://github.com/ilham-fuead/mandryn/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ilham-fuead/mandryn/blob/master/LICENSE)
@@ -11,24 +12,26 @@ library for database access, recordset paging, request input handling, and form 
 
 - PHP **8.3.6** or newer, with the `mysqli` and `mysqlnd` extensions
 - MySQL or MariaDB for the database and paging components
+- `guzzlehttp/guzzle` and `symfony/process` (pulled in by Composer)
 
 ## Installation
 
 ```bash
-composer require mandryn/mandryn dev-master
+composer require mandryn/mandryn:^6.0
 ```
 
 ## What's inside
 
-### Namespaced core (`src/db`, `src/http`)
+### Modern namespaced core
 
 | Namespace | Classes | Purpose |
 |---|---|---|
-| `Mandryn\db` | `Query`, `DBQueryi` | SQL string building and PDO-backed prepared-statement execution |
-| `Mandryn\db\constant` | `QueryType`, `SqlStringType`, `DataType`, `ConditionType`, `AppenderOperator`, `EngineType` | Type-safe constants for the query builders |
+| `Mandryn\db` | `Query`, `DBQueryi` | SQL string builder + PDO-backed executor (prepared statements) |
+| `Mandryn\db\constant` | `QueryType`, `SqlStringType`, `DataType`, `ConditionType`, `AppenderOperator`, `EngineType` | Type-safe constants for the query builder |
 | `Mandryn\http` | `ConcurrentRequest`, `HttpUrl` | Parallel HTTP requests and URL helpers |
+| `Mandryn\Mcp` | `Server`, `ToolRegistry`, `SqlGuard`, `Tools\*`, `Connection\*` | MCP stdio server exposing DB/paging/fetch as agent tools |
 
-### Global namespace — legacy (`src/mandryn_v1`)
+### Legacy layer — global namespace (`src/mandryn_v1/`)
 
 | Classes | Purpose |
 |---|---|
@@ -38,18 +41,22 @@ composer require mandryn/mandryn dev-master
 | `Login`, `User` | Authentication and user loading |
 | `Checkbox`, `Radio`, `RadioCheckBox`, `Select` | HTML form controls |
 
-Classes under `src/mandryn_v1/` are autoloaded into the **global namespace** (the historical
-convention this library ships with); everything under `src/db/` and `src/http/` is namespaced.
+Legacy classes autoload into the **global namespace** (the historical convention
+this library ships with); all new code is namespaced under `Mandryn\*`.
+
+## MCP server (for AI agents)
+
+`bin/mandryn-mcp` exposes four tools over stdio (JSON-RPC 2.0): `mandryn_schema`,
+`mandryn_query`, `mandryn_page`, and `mandryn_fetch`. Read-only by default; write
+statements require `--allow-writes`. Full guide: **[MCP Server](./MCP-Server)**.
 
 ## Wiki pages
 
-- **[UniversalPaging](./UniversalPaging)** — recordset paging: `AUTO_VIRTUAL`, `MANUAL`, blind mode, memory tables
-- **[DBQuery](./DBQuery)** — mysqli connection and recordset wrapper
-- **[DBCommand](./DBCommand)** — INSERT/UPDATE command builder
-- **[Transaction example](./Example)** — multi-statement transactions with `DBCommand`
-- **[MagicInput](./MagicInput-v1.4.2)** — input definition, validation, and sanitization
-- **[MagicInput example](./MagicInput)** — JSON request → SQL update walkthrough
-- **Constants** — [IFieldType](./IFieldType) · [IComparisonType](./IComparisonType) · [IConditionOperator](./IConditionOperator) · [IColumnSortOrder](./IColumnSortOrder) · [IWildcardPosition](./IWildcardPosition)
+- **[MCP Server](./MCP-Server)** — running and connecting the `mandryn-mcp` server
+- **[UniversalPaging](./UniversalPaging)** — `AUTO_VIRTUAL`, `MANUAL`, blind mode, memory tables
+- **Legacy database** — [DBQuery](./DBQuery) · [DBCommand](./DBCommand) · [Transaction example](./Example)
+- **Legacy input** — [MagicInput](./MagicInput-v1.4.2) · [MagicInput example](./MagicInput)
+- **Legacy constants** — [IFieldType](./IFieldType) · [IComparisonType](./IComparisonType) · [IConditionOperator](./IConditionOperator) · [IColumnSortOrder](./IColumnSortOrder) · [IWildcardPosition](./IWildcardPosition)
 - **Examples** — runnable `inventory_db` demos in [`examples/inventory`](https://github.com/ilham-fuead/mandryn/tree/master/examples/inventory), with the [DB generation](https://github.com/ilham-fuead/mandryn/blob/master/sql/inventory_db_generate.sql) and [seeding](https://github.com/ilham-fuead/mandryn/blob/master/sql/inventory_db_seed.sql) scripts
 
 ## Repository

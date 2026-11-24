@@ -1,3 +1,8 @@
+> **Legacy layer.** This page documents the global-namespace code in
+> `src/mandryn_v1/` — still shipped in 6.x with its historical API. The modern
+> namespaced core (`Mandryn\db`, `Mandryn\http`, `Mandryn\Mcp`) is covered on
+> [Home](./Home).
+
 **MagicInput Class Documentation**
 
 The MagicInput class is a powerful tool for handling and sanitizing input data in PHP applications. It provides methods for processing various types of inputs, including GET and POST data, raw JSON, and HTTP headers, with seamless integration for database operations.
