@@ -1,1 +1,1 @@
-Mandryn Team 2025
+Mandryn Team 2011-2026 · MIT License
