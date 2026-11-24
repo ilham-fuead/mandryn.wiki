@@ -13,6 +13,7 @@
   - [Transaction Example](./Example)
 - Input (legacy)
   - [MagicInput](./MagicInput-v1.4.2)
+  - [MagicInput (modern)](./MagicInput-Modern)
   - [MagicInput Example](./MagicInput)
 - Constants (legacy)
   - [IFieldType](./IFieldType)
