@@ -5,6 +5,7 @@
   - [Query](./Query)
   - [DBQueryi](./DBQueryi)
   - [MagicObject (modern)](./MagicObject)
+  - [MagicInput (modern)](./MagicInput-Modern)
 - Paging
   - [UniversalPaging](./UniversalPaging)
 - Database (legacy)

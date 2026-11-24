@@ -2,7 +2,7 @@
 
 **Matured & Agile Norms and DRY Approach Indefinitely (n<sup>th</sup>)** — a PHP
 component library for database access, recordset paging, request input handling,
-form controls, and an MCP stdio server for AI agents. Current release: **6.0.1**.
+form controls, and an MCP stdio server for AI agents. Current release: **6.0.2**.
 
 [![tests](https://github.com/ilham-fuead/mandryn/actions/workflows/tests.yml/badge.svg)](https://github.com/ilham-fuead/mandryn/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ilham-fuead/mandryn/blob/master/LICENSE)
@@ -12,7 +12,7 @@ form controls, and an MCP stdio server for AI agents. Current release: **6.0.1**
 
 - PHP **8.3.6** or newer, with the `mysqli` and `mysqlnd` extensions
 - MySQL or MariaDB for the database and paging components
-- `guzzlehttp/guzzle` and `symfony/process` (pulled in by Composer)
+- `guzzlehttp/guzzle` (pulled in by Composer)
 
 ## Installation
 
@@ -28,7 +28,8 @@ composer require mandryn/mandryn:^6.0
 |---|---|---|
 | `Mandryn\db` | `Query`, `DBQueryi` | SQL string builder + PDO-backed executor (prepared statements) |
 | `Mandryn\db\constant` | `QueryType`, `SqlStringType`, `DataType`, `ConditionType`, `AppenderOperator`, `EngineType` | Type-safe constants for the query builder |
-| `Mandryn\http` | `ConcurrentRequest`, `HttpUrl` | Parallel HTTP requests and URL helpers |
+| `Mandryn\http` | `ConcurrentRequest`, `HttpUrl`, `MagicInput` | Parallel HTTP requests, URL helpers, and validated input objects |
+| `Mandryn\db` | `Query`, `DBQueryi`, `MagicObject` | SQL string builder, PDO executor, and dynamic row objects |
 | `Mandryn\Mcp` | `Server`, `ToolRegistry`, `SqlGuard`, `Tools\*`, `Connection\*` | MCP stdio server exposing DB/paging/fetch as agent tools |
 
 ### Legacy layer — global namespace (`src/mandryn_v1/`)
@@ -53,7 +54,7 @@ statements require `--allow-writes`. Full guide: **[MCP Server](./MCP-Server)**.
 ## Wiki pages
 
 - **[MCP Server](./MCP-Server)** — running and connecting the `mandryn-mcp` server
-- **Modern database** — [Query](./Query) · [DBQueryi](./DBQueryi)
+- **Modern database** — [Query](./Query) · [DBQueryi](./DBQueryi) · [MagicObject](./MagicObject) · [MagicInput (modern)](./MagicInput-Modern)
 - **[UniversalPaging](./UniversalPaging)** — `AUTO_VIRTUAL`, `MANUAL`, blind mode, memory tables
 - **Legacy database** — [DBQuery](./DBQuery) · [DBCommand](./DBCommand) · [Transaction example](./Example)
 - **Legacy input** — [MagicInput](./MagicInput-v1.4.2) · [MagicInput example](./MagicInput)
