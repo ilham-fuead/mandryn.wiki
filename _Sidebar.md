@@ -4,6 +4,7 @@
 - Modern DB
   - [Query](./Query)
   - [DBQueryi](./DBQueryi)
+  - [MagicObject (modern)](./MagicObject)
 - Paging
   - [UniversalPaging](./UniversalPaging)
 - Database (legacy)
